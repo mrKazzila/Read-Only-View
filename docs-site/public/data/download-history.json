@@ -3,7 +3,7 @@
   "source": "obsidianmd/obsidian-releases",
   "plugin": "read-only-view",
   "since": "2026-02-23T16:04:36Z",
-  "cursor": "54468771dd6ca3abb8e942ff0d3161a6888fef78",
+  "cursor": "4358fb0b1b6ac427e574372741f0dc074ce3b987",
   "snapshots": [
     {
       "sha": "7e78777896864a225cb6757c8eac8391ba386937",
@@ -1466,6 +1466,13 @@
       "published_at": "2026-12-07T00:15:29Z",
       "date": "2026-12-07",
       "downloads": 5236,
+      "updated": 1793016022000
+    },
+    {
+      "sha": "4358fb0b1b6ac427e574372741f0dc074ce3b987",
+      "published_at": "2026-12-08T00:14:57Z",
+      "date": "2026-12-08",
+      "downloads": 5242,
       "updated": 1793016022000
     }
   ]
