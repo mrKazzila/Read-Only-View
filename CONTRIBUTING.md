@@ -2,6 +2,8 @@
 
 Thanks for considering a contribution! This repository is an Obsidian community plugin built with TypeScript + esbuild and targets both desktop and mobile.
 
+Please follow the [Code of Conduct](.github/CODE_OF_CONDUCT.md). Report vulnerabilities through the [security policy](.github/SECURITY.md).
+
 ## Quick start (local dev)
 
 ### Prerequisites
@@ -50,7 +52,7 @@ Normal `just lint` keeps its existing rules and scope. The preflight retains rec
 
 Website builds also require Python 3.11+ for offline analytics; see [Star History maintenance](#star-history-maintenance).
 
-The public VitePress site lives in `docs-site/`; `docs/` remains internal project documentation and the source of shared screenshots. Use Node.js 22.18+ (Node 22 is also used in CI) and the root npm lockfile:
+The public VitePress site lives in `docs-site/`; `docs/` contains public contributor and architecture documentation and shared screenshots. Use Node.js 22.18+ (Node 22 is also used in CI) and the root npm lockfile:
 
 ```bash
 npm ci
@@ -248,6 +250,8 @@ When adding new matching semantics or path normalization rules:
 * Any relevant console logs (avoid sharing full paths unless necessary)
 
 ### Feature requests
+
+Use GitHub Issues for proposals and Projects, when available, to track future public work.
 
 Please describe:
 

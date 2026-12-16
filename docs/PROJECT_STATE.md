@@ -251,15 +251,10 @@ with a dedicated profile under `.tmp/obsidian-e2e-profile`.
 Exact vault-path guards protect fixture operations.
 Use Node 22 and the instructions in [E2E testing](E2E_TESTING.md).
 
-Previously recorded verification on 2026-10-08 included lint/test/build and
-11 desktop smoke checks on Obsidian 1.14.4 / Electron 32.2.5. A separate Settings
-comparison covered declarative desktop/narrow layouts in light/dark themes.
-These are historical results, not validation of every later change.
-
 Mocks and narrow desktop captures do not establish real mobile/popout behavior.
 Legacy Settings, keyboard/focus, welcome flows, and broader editor interactions
-still need applicable host checks. See [Release QA](RELEASE_QA.md) and
-[compatibility matrix](compatibility-matrix.md); check their dates when using them.
+still need applicable host checks. Use the [compatibility matrix](compatibility-matrix.md)
+and [E2E testing procedures](E2E_TESTING.md); record the host and date for each run.
 
 ## Local development
 
@@ -280,7 +275,7 @@ output are not source files.
 
 ## Public documentation website
 
-`docs-site/` is the VitePress site; `docs/` holds internal project documentation.
+`docs-site/` is the VitePress site; `docs/` holds public contributor and architecture documentation.
 The site includes workflow guides, rule documentation, Path tester,
 troubleshooting, FAQ, Star History, and Download History.
 

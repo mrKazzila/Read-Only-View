@@ -159,7 +159,3 @@ host, or claim that screenshots alone prove keyboard accessibility.
    using separate labels such as `legacy-before` / `legacy-after`. Explicitly mark
    unavailable hosts as untested. For real popouts and mobile, follow the same
    state matrix manually in a copy of the synthetic vault; never use personal notes.
-
-Ticket 007 changes test infrastructure only: production TypeScript and CSS are
-unchanged. Desktop execution and visual comparison results are recorded in
-`docs/PROJECT_STATE.md`; no mobile or popout pass is inferred from Node tests.

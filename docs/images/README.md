@@ -15,6 +15,8 @@ Do not embed files from `community-images/` or `sources/` in the repository READ
 
 Keep only this instruction file at the images root. Avoid temporary directory names such as `new-community-images`, filename prefixes such as `new-`, and trailing version digits. Replace an outdated image under its stable name and update its matching source. Remove a source only after checking all consumers and preparation mappings. Existing community publication filenames stay stable because the external plugin page may reference them.
 
+Originals remain public because the preparation workflow below uses them and external references to existing source URLs cannot be ruled out. Keep source-to-output mappings alongside these reproducible instructions.
+
 ## Documentation images
 
 `documentation/` currently contains these seven assets:
