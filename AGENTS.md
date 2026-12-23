@@ -4,9 +4,8 @@ Working rules for the `read-only-view` Obsidian plugin.
 
 ## Read when relevant
 
-- Before changing runtime behavior or module boundaries, read [PROJECT_STATE](docs/PROJECT_STATE.md).
+- Before changing runtime behavior or module boundaries, read [architecture](docs/ARCHITECTURE.md).
 - For setup, documentation-site work, or Star History tooling, read [CONTRIBUTING](CONTRIBUTING.md).
-- Before live Obsidian testing, read [E2E testing](docs/E2E_TESTING.md) and [demo vault setup](docs/DEMO_VAULT.md).
 - Before changing screenshots, read [image rules](docs/images/README.md).
 
 ## Runtime rules
@@ -26,7 +25,7 @@ Working rules for the `read-only-view` Obsidian plugin.
 - Fix preflight findings in source; inline ESLint suppression is rejected.
 - Test plugin integration through lifecycle, persisted settings, host events/commands, and `changeSettings`; test algorithms through service interfaces.
 - For site changes, also run `npm run docs:build`. For Python analytics changes, use the checks in CONTRIBUTING.
-- For behavior changes, update README, PROJECT_STATE, and affected public guides in `docs-site/`.
+- For behavior changes, update README, ARCHITECTURE, and affected public guides in `docs-site/`.
 - Edit source files; regenerate `main.js`, `build-tests/`, and VitePress output.
-- Use synthetic `demo-vault` for automated host testing. Keep personal paths in ignored `just/local.just`.
+- Use dedicated synthetic vaults for host testing; never operate on personal notes.
 - Commit or push only when explicitly requested.

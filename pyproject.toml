@@ -12,6 +12,7 @@ testpaths = ["tests/star_history", "tests/download_history"]
 pythonpath = ["scripts"]
 
 [tool.ruff]
+extend-exclude = [".maintainer"]
 target-version = "py311"
 line-length = 100
 include = ["scripts/star_history/**/*.py", "scripts/update_star_history.py", "scripts/build_star_analytics.py", "tests/star_history/**/*.py", "scripts/download_history/**/*.py", "scripts/update_download_history.py", "scripts/build_download_analytics.py", "tests/download_history/**/*.py"]

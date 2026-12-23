@@ -6,6 +6,7 @@ import obsidianmd from 'eslint-plugin-obsidianmd';
 // https://github.com/obsidianmd/eslint-plugin/blob/master/docs/configuration.md#community-plugin-scanner-configuration
 export default defineConfig([
 	globalIgnores([
+		'.maintainer/**',
 		// Official Community Plugin Scanner ignore set.
 		'node_modules',
 		'dist',

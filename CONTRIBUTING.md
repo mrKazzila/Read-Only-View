@@ -7,8 +7,10 @@ Please follow the [Code of Conduct](.github/CODE_OF_CONDUCT.md). Report vulnerab
 ## Quick start (local dev)
 
 ### Prerequisites
-- Node.js 18+
-- npm
+- Node.js 22.18+
+- npm 10
+- Python 3.11+ and uv for analytics checks
+- just (optional command runner)
 - Obsidian (desktop recommended for development)
 
 ### Install
@@ -67,13 +69,13 @@ The root `package.json` overrides VitePress's Vite dependency to `^6.4.5`: ViteP
 
 Open the URL printed by VitePress, including `/Read-Only-View/`. The build checks Markdown links and writes `docs-site/.vitepress/dist/`. Preview that production build to check images and navigation under the repository base path. VitePress configuration and theme files are separate from the Obsidian runtime lint configuration; validate them with the site build.
 
-Use images from `docs/images/documentation/` for both the repository README and the docs site, with explicit Vue image imports in site Markdown (see `docs-site/index.md`). Vite includes them in the site output. `docs/images/community-images/` is reserved for the Obsidian Community plugin page; do not embed those files or raw sources in repository documentation. Follow [image storage and preparation rules](docs/images/README.md) when adding or replacing assets. Give each page a unique frontmatter title and description. Canonical URLs and Open Graph/Twitter tags are generated from page metadata; social images reuse the built path-rules screenshot; the homepage also includes factual SoftwareApplication JSON-LD. The book-and-lock favicon is maintained as SVG in `docs-site/public/favicon.svg`; its head link includes the repository base path.
+Use images from `docs/images/documentation/` for both the repository README and the docs site, with explicit Vue image imports in site Markdown (see `docs-site/index.md`). Vite includes them in the site output. `docs/images/community-images/` is reserved for the Obsidian Community plugin page; do not embed those files or raw sources in repository documentation. Follow [image contribution rules](docs/images/README.md) when adding or replacing assets. Give each page a unique frontmatter title and description. Canonical URLs and Open Graph/Twitter tags are generated from page metadata; social images reuse the built path-rules screenshot; the homepage also includes factual SoftwareApplication JSON-LD. The book-and-lock favicon is maintained as SVG in `docs-site/public/favicon.svg`; its head link includes the repository base path.
 
-`.github/workflows/pages.yml` builds pull requests and deploys pushes to `master` through the official Pages artifact/deploy actions. In GitHub **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**. Merge the site changes into `master` (or run **Documentation website** manually on `master`). The resulting URL is <https://mrkazzila.github.io/Read-Only-View/>. Existing plugin CI and release workflows are independent.
+`.github/workflows/pages.yml` builds pull requests and deploys pushes to `master` through the official Pages artifact/deploy actions. The resulting URL is <https://mrkazzila.github.io/Read-Only-View/>. Existing plugin CI and release workflows are independent.
 
 The build also runs `npm run docs:validate` against generated HTML. It checks sitemap coverage and duplicate URLs, unique titles/descriptions, canonical/social metadata, H1 counts, indexing restrictions, local links and fragments, image assets/alt text, and reachability from the homepage. Preserve existing routes and explicit heading anchors. Before documenting a feature as available, compare the latest published release with the source; remove pre-release qualifications when it ships and retain minimum-version guidance where useful.
 
-The site emits `sitemap.xml` and `robots.txt`. Because this is a project site, its robots file lives at `/Read-Only-View/robots.txt`; crawlers only use robots directives at the origin root. If you maintain `mrkazzila.github.io`, add the sitemap URL to its root robots file, or submit the sitemap directly in your search-engine webmaster tools.
+The site emits `sitemap.xml` and `robots.txt`. Because this is a project site, its robots file lives at `/Read-Only-View/robots.txt`; crawlers only use robots directives at the origin root.
 
 The Moment override (`^2.31.0`) patches the development dependency pinned by Obsidian API packages. It does not replace the Moment version provided by the Obsidian host at runtime.
 
@@ -145,48 +147,14 @@ This plugin can be loaded from a vault folder.
    * required files: `main.js`, `manifest.json`
    * optional: `styles.css`
 
-**Option B: Local dev install (recommended)**
-Build and prepare the synthetic desktop vault with `just demo 1.1.3.11`. To recreate it from scratch, use `just demo-reset 1.1.3.11`. These shared commands require no local configuration.
-
-For mobile testing, configure the ignored `just/local.just` using `just/local.example.just` and the [mobile setup instructions](docs/DEMO_VAULT.md#machine-local-mobile-commands). Then use `just demo-mobile 1.1.3.11` or `just demo-all 1.1.3.11` to install one build on desktop and mobile. Keep personal paths only in local configuration.
-
-To attach an already-built plugin to an existing vault, use the repo-supported `just` workflow so rebuilds land in place while the vault gets a dev-marked manifest copy:
-
-```bash
-just link-plugin
-```
-
-This workflow:
-
-* symlinks `main.js`
-* symlinks `styles.css` when present
-* generates a vault-local `manifest.json` marked as a DEV build, leaving the repo release manifest unchanged
-
-You can override the dev manifest version if needed:
-
-```bash
-DEV_PLUGIN_VERSION=999.1.0 just link-plugin
-```
-
-Then run watch mode:
-
-```bash
-npm run dev
-```
-
-Restart Obsidian or reload plugins when needed.
-
-To remove the local dev install later:
-
-```bash
-just unlink-plugin
-```
-
-Dev and release builds share the same plugin ID `read-only-view`, so they cannot coexist in one vault. After unlinking, reinstall the release build from Obsidian Community Plugins if needed.
+Use a dedicated test vault containing only synthetic notes. Do not test destructive
+operations against personal notes. Rebuild with `npm run dev`, then reload the plugin
+in Obsidian as needed. Desktop and mobile host checks supplement automated tests;
+record the app version and platform rather than treating mocks as host guarantees.
 
 ### 2) Make changes
 
-For enforcement internals, settings UI behavior, and the system map, see [PROJECT_STATE.md](docs/PROJECT_STATE.md).
+For enforcement internals, settings UI behavior, and the system map, see [architecture guide](docs/ARCHITECTURE.md).
 
 Repository layout (high level):
 
@@ -217,7 +185,7 @@ If you can’t run something, say exactly what you didn’t run and why in the P
 * If behavior changes, update documentation:
 
   * `README.md` (user-facing behavior)
-  * `docs/PROJECT_STATE.md` (internal system map)
+  * `docs/ARCHITECTURE.md` (public architecture)
 * Keep command IDs stable unless there is an explicit migration plan.
 * Preserve mobile compatibility; avoid Node/Electron-only runtime APIs.
 

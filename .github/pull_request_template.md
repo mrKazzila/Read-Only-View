@@ -24,7 +24,7 @@ Notes (include details if you could not run something):
 ## Documentation
 - [ ] No docs changes needed
 - [ ] Updated `README.md` (user-facing)
-- [ ] Updated `docs/PROJECT_STATE.md` (internal system map)
+- [ ] Updated `docs/ARCHITECTURE.md` (public architecture)
 
 ## Checklist
 - [ ] I kept runtime dependencies minimal

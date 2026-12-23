@@ -41,6 +41,7 @@ export default tseslint.config(
 		},
 	},
 	globalIgnores([
+		'.maintainer/**',
 		'.tmp',
 		'node_modules',
 		'dist',
