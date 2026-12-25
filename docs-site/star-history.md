@@ -16,7 +16,7 @@ import StarHistory from './.vitepress/components/StarHistory.vue';
 Data comes from the official [GitHub Star History and Count API](https://docs.github.com/en/rest/activity/starring#get-repository-star-history).
 Only aggregate counts are collected. This page makes no GitHub API requests and contains no visitor analytics.
 
-Daily collection runs at 03:17 UTC (GitHub may delay scheduled runs). Total snapshots represent collection time, not end-of-day counts. The 7- and 30-day cards require snapshots on both boundary dates and remain unavailable until enough observations exist. Missing intermediate dates do not invalidate a difference between known boundaries; they cannot reveal individual daily changes.
+Collection runs on the first day of each month at 03:17 UTC (GitHub may delay scheduled runs). Total snapshots represent collection time, not end-of-day counts, and monthly collection cannot recover total counts for dates between runs. The 7- and 30-day cards require snapshots on both boundary dates and remain unavailable until enough observations exist. Missing intermediate dates do not invalidate a difference between known boundaries; they cannot reveal individual daily changes.
 
 The reconstructed curve sums the API's daily counts from the first available week. It is separate from observed totals and may change when the API revises its history. We cannot infer historical removed stars or exact historical net totals. API week/day boundaries are not guaranteed to align with UTC; displayed dates use the UTC date of the week timestamp plus the day offset. The first week can include days before repository creation.
 

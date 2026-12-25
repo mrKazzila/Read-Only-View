@@ -186,7 +186,7 @@ If the issue persists, [report it](https://github.com/mrKazzila/Read-Only-View/i
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for source builds, local development, desktop/mobile testing, and documentation maintenance. Project activity is available in the [Star History dashboard](https://mrkazzila.github.io/Read-Only-View/star-history) and [Download History dashboard](https://mrkazzila.github.io/Read-Only-View/download-history).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for source builds, local development, desktop/mobile testing, and documentation maintenance. Project activity is available in the [Star History dashboard](https://mrkazzila.github.io/Read-Only-View/star-history) and [Download History dashboard](https://mrkazzila.github.io/Read-Only-View/download-history), updated on the first day of each month at 03:17 UTC. Monthly star snapshots cannot recover intervening total counts, while download history includes all available upstream publications since the previous run.
 
 ## License
 
