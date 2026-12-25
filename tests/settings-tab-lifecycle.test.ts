@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-deprecated, obsidianmd/no-unsupported-api -- This suite verifies both branches of the dual-support settings tab. */
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { setImmediate } from 'node:timers';

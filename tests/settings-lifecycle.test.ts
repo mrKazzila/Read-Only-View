@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-deprecated, obsidianmd/no-unsupported-api -- Exercise both supported Settings branches. */
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Setting, TFile, TFolder, type App, type Vault, type SettingDefinitionGroup, type SettingDefinition } from 'obsidian';
