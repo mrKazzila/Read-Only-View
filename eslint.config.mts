@@ -1,12 +1,11 @@
 import { fileURLToPath } from 'node:url';
-import tseslint from 'typescript-eslint';
+import { defineConfig, globalIgnores } from 'eslint/config';
 import obsidianmd from 'eslint-plugin-obsidianmd';
 import globals from 'globals';
-import { globalIgnores } from 'eslint/config';
 
 const tsconfigRootDir = fileURLToPath(new URL('.', import.meta.url));
 
-export default tseslint.config(
+export default defineConfig(
 	{
 		languageOptions: {
 			globals: {
@@ -16,12 +15,9 @@ export default tseslint.config(
 			},
 			parserOptions: {
 				projectService: {
-					maximumDefaultProjectFileMatchCount_THIS_WILL_SLOW_DOWN_LINTING: 34,
 					allowDefaultProject: [
 						'eslint.config.mts',
 						'manifest.json',
-						'tests/*.ts',
-						'tests/helpers/*.ts',
 						'tsconfig.test.json',
 					],
 				},
@@ -33,6 +29,12 @@ export default tseslint.config(
 	...obsidianmd.configs.recommended,
 	{
 		files: ['tests/**/*.ts'],
+		languageOptions: {
+			parserOptions: {
+				projectService: false,
+				project: './tsconfig.test.json',
+			},
+		},
 		rules: {
 			'import/no-nodejs-modules': 'off',
 			'obsidianmd/no-nodejs-modules': 'off',
@@ -47,6 +49,7 @@ export default tseslint.config(
 		'dist',
 		'docs-site/.vitepress/**',
 		'build-tests',
+		'tests/helpers/prepare-obsidian-runtime.mjs',
 		'demo-vault',
 		'esbuild.config.mjs',
 		'eslint.config.js',
